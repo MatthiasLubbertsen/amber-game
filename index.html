@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Amber</title>
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap");
+
+            :root {
+                --background: black;
+                --text: white;
+            }
+            body {
+                font-family: "Lexend", sans-serif;
+                background-color: var(--background);
+                color: var(--text);
+            }
+
+            .header {
+                position: absolute;
+                left: 50%;
+                top: 1rem;
+                transform: translateX(-50%);
+                text-align: center;
+            }
+
+            .buttons {
+                top: 50%;
+                position: absolute;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            .buttons button {
+                border: none;
+                background-color: black;
+                color: white;
+                margin: 10px;
+                border-radius: 3px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>amber!</h1>
+            <div class="count">0</div>
+        </div>
+        <div class="buttons">
+            <button class="amber">amber</button
+            ><button class="not_amber">not amber</button>
+        </div>
+    </body>
+    <script>
+        document.body.style.backgroundColor = "hsl(45, 100%, 50%)";
+        let score = 0;
+        const amber = document.querySelector(".amber");
+        const not_amber = document.querySelector(".not_amber");
+        const count_label = document.querySelector(".count");
+
+        let fails = 0;
+        let hue = 0;
+
+        function newColor() {
+            if (Math.random() < 0.5) {
+                hue = 45;
+            } else {
+                hue = 25 + Math.floor(Math.random() * 40);
+            }
+            document.body.style.backgroundColor = `hsl(${hue}, 100%, 50%)`;
+        }
+
+        newColor();
+
+        amber.addEventListener("click", () => {
+            if (hue > 40 && hue < 50) {
+                score++;
+                count_label.textContent = score;
+            } else if (fails < 3) {
+                score--;
+                count_label.textContent = score;
+                fails++;
+            } else {
+                alert("game over...");
+                window.location.reload();
+            }
+            newColor();
+        });
+
+        not_amber.addEventListener("click", () => {
+          if (hue <= 40 || hue >= 50) {
+            score++;
+            count_label.textContent = score;
+        } else if (fails < 3) {
+            score--;
+            count_label.textContent = score;
+            fails++;
+        } else {
+            alert("game over...");
+            window.location.reload();
+        }
+        newColor();
+        });
+    </script>
+</html>
