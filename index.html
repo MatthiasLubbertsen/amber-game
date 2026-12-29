@@ -40,6 +40,7 @@
                 border-radius: 3px;
                 font-size: 2.5rem;
                 font-family: "Lexend", sans-serif;
+                transition: filter 0.3s;
             }
 
             .amber {
@@ -48,6 +49,11 @@
 
             .not_amber {
                 background-color: red;
+            }
+
+            .buttons button:active {
+                filter: brightness(0.6);
+                transition: none;
             }
         </style>
     </head>
@@ -91,7 +97,6 @@
         newColor();
 
         amber.addEventListener("click", () => {
-          amber.backgroundColor = hue;
             if (hue > 40 && hue < 50) {
                 score++;
                 count_label.textContent = score;
@@ -111,10 +116,11 @@
           if (hue <= 40 || hue >= 50) {
             score++;
             count_label.textContent = score;
-        } else if (fails < 3) {
+        } else if (fails < 2) {
             score--;
             count_label.textContent = score;
             fails++;
+            fails_label.textContent = fails;
         } else {
             alert("game over...");
             window.location.reload();
