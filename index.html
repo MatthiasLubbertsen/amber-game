@@ -3,13 +3,13 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Amber</title>
+        <title>is this amber?</title>
         <style>
             @import url("https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap");
 
             :root {
                 --background: black;
-                --text: white;
+                --text: grey;
             }
             body {
                 font-family: "Lexend", sans-serif;
@@ -34,17 +34,28 @@
 
             .buttons button {
                 border: none;
-                background-color: black;
                 color: white;
                 margin: 10px;
+                padding: 10px 20px 10px 20px;
                 border-radius: 3px;
+                font-size: 2.5rem;
+                font-family: "Lexend", sans-serif;
+            }
+
+            .amber {
+                background-color: green;
+            }
+
+            .not_amber {
+                background-color: red;
             }
         </style>
     </head>
     <body>
         <div class="header">
-            <h1>amber!</h1>
-            <div class="count">0</div>
+            <h1>is this amber?</h1>
+            <div>score: <span class="count">0</span></div>
+            <div>fails: <span class="fails">0</span>/3</div>
         </div>
         <div class="buttons">
             <button class="amber">amber</button
@@ -63,6 +74,7 @@
         const amber = document.querySelector(".amber");
         const not_amber = document.querySelector(".not_amber");
         const count_label = document.querySelector(".count");
+        const fails_label = document.querySelector(".fails");
 
         let fails = 0;
         let hue = 0;
@@ -79,6 +91,7 @@
         newColor();
 
         amber.addEventListener("click", () => {
+          amber.backgroundColor = hue;
             if (hue > 40 && hue < 50) {
                 score++;
                 count_label.textContent = score;
@@ -86,6 +99,7 @@
                 score--;
                 count_label.textContent = score;
                 fails++;
+                fails_label.textContent = fails;
             } else {
                 alert("game over...");
                 window.location.reload();
