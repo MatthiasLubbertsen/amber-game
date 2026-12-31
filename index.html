@@ -24,11 +24,21 @@
                 text-align: center;
             }
 
+            .scores {
+                display: inline-block;
+                padding: 0.5rem 1rem;
+                border-radius: 8px;
+                font-size: 1.5rem;
+                font-weight: 600;
+            }
+
             .buttons {
                 top: 50%;
                 position: absolute;
                 left: 50%;
                 transform: translate(-50%, -50%);
+                text-align: center;
+
             }
 
             .buttons button {
@@ -68,12 +78,15 @@
     <body>
         <div class="header">
             <h1>is this amber?</h1>
+            <div class="scores">
             <div>score: <span class="count">0</span></div>
             <div>fails: <span class="fails">0</span>/3</div>
+            </div>
+            <div class="start_text"><p>the current background color is the color <b>amber</b>, remember it!<p>the colors classfied as amber in this game may slightly vary</p><p>a wrong answer costs you a point, and after your <b>3rd</b> fail the game is over</p><p>click <i>start</i> if you're ready, and let's see if<br> you know the color amber that well...</p></div>
         </div>
         <div class="buttons">
             <button class="amber">amber</button>
-            <button class="not_amber">not amber</button>
+            <button class="not_amber">not amber</button></br>
             <button class="start">start</button>
         </div>
     </body>
@@ -95,31 +108,59 @@
         const count_label = document.querySelector(".count");
         const fails_label = document.querySelector(".fails");
         const start = document.querySelector(".start");
+        const start_text = document.querySelector(".start_text")
+        const scores = document.querySelector(".scores");
 
         let fails = 0;
         let hue = 0;
+        let flashTimer;
 
-        function newColor() {
+        function flash(correct) {
+          clearTimeout(flashTimer);
+          count_label.parentElement.style.color = correct ? "green" : "#ff4d4d";
+          fails_label.parentElement.style.color = correct ? "" : "#ff4d4d";
+
+          flashTimer = setTimeout(() => {
+            count_label.parentElement.style.color = "";
+            fails_label.parentElement.style.color = "";
+          }, 500);
+        };
+
+        function newColor(notAmber = false) {
+          do {
             if (Math.random() < 0.5) {
                 hue = 45;
             } else {
                 hue = 25 + Math.floor(Math.random() * 40);
             }
+            } while (notAmber && hue > 40 && hue < 50);
+
             document.body.style.backgroundColor = `hsl(${hue}, 100%, 50%)`;
         }
 
-        newColor();
+        amber.style.visibility = "hidden";
+        not_amber.style.visibility = "hidden";
+        scores.style.visibility = "hidden";
 
-        document.body.style.backgroundColor = `hsl(45, 100%, 50%)`;
+        start.addEventListener("click", () => {
+          amber.style.visibility = "visible";
+          not_amber.style.visibility = "visible";
+          start.style.visibility = "hidden";
+          start_text.style.visibility = "hidden";
+          scores.style.visibility = "visible";
+          newColor(true);
+        })
 
         amber.addEventListener("click", () => {
             if (hue > 40 && hue < 50) {
                 score++;
+                flash(true);
                 count_label.textContent = score;
             } else if (fails < 2) {
                 score--;
                 count_label.textContent = score;
                 fails++;
+                flash(false);
                 fails_label.textContent = fails;
             } else {
                 alert("game over...");
@@ -131,11 +172,13 @@
         not_amber.addEventListener("click", () => {
             if (hue <= 40 || hue >= 50) {
                 score++;
+                flash(true);
                 count_label.textContent = score;
             } else if (fails < 2) {
                 score--;
                 count_label.textContent = score;
                 fails++;
+                flash(false);
                 fails_label.textContent = fails;
             } else {
                 alert("game over...");
