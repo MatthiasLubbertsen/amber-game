@@ -41,7 +41,7 @@
 
             }
 
-            .buttons button {
+            button {
                 border: none;
                 color: white;
                 margin: 10px;
@@ -70,6 +70,21 @@
                 transition: none;
             }
 
+            .game_over {
+                display: flex;
+                position: fixed;
+                background-color: black;
+                flex-direction: column;
+                justify-content: center;
+                inset: 0;
+                align-items: center;
+                font-size: 1.5rem;
+            }
+
+            .game_over button {
+                color: black;
+            }
+
             ::selection {
                 background-color: rgba(128, 128, 128, 60%);
             }
@@ -89,6 +104,12 @@
             <button class="not_amber">not amber</button></br>
             <button class="start">start</button>
         </div>
+        <div class="game_over">
+            <h1>game over...</h1>
+            <p>looks like you didn't know amber that well :<</p>
+            <p>your score: <span class="final_score">0</span></p>
+            <button onclick="window.location.reload();">try again</button>
+        </div>
     </body>
     <script
         type="module"
@@ -106,11 +127,22 @@
         const start = document.querySelector(".start");
         const start_text = document.querySelector(".start_text")
         const scores = document.querySelector(".scores");
+        const game_over_overlay = document.querySelector(".game_over");
+        const finalScore = document.querySelector(".final_score");
 
         let fails = 0;
         let hue = 0;
         let flashTimer;
 
+        function gameOver() {
+          finalScore.textContent = score;
+          game_over_overlay.style.visibility = "visible";
+
+          amber.style.visibility = "hidden";
+          not_amber.style.visibility = "hidden";
+          scores.style.visibility = "hidden";
+        }
+        
         function flash(correct) {
           clearTimeout(flashTimer);
           count_label.parentElement.style.color = correct ? "green" : "#ff4d4d";
@@ -137,6 +169,7 @@
         amber.style.visibility = "hidden";
         not_amber.style.visibility = "hidden";
         scores.style.visibility = "hidden";
+        game_over_overlay.style.visibility = "hidden";
 
         start.addEventListener("click", () => {
           amber.style.visibility = "visible";
@@ -159,8 +192,7 @@
                 flash(false);
                 fails_label.textContent = fails;
             } else {
-                alert("game over...");
-                window.location.reload();
+              gameOver();
             }
             newColor();
         });
@@ -177,8 +209,7 @@
                 flash(false);
                 fails_label.textContent = fails;
             } else {
-                alert("game over...");
-                window.location.reload();
+              gameOver();
             }
             newColor();
         });
