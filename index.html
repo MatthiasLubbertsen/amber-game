@@ -41,6 +41,7 @@
                 font-size: 2.5rem;
                 font-family: "Lexend", sans-serif;
                 transition: filter 0.3s;
+                cursor: pointer;
             }
 
             .amber {
@@ -64,8 +65,9 @@
             <div>fails: <span class="fails">0</span>/3</div>
         </div>
         <div class="buttons">
-            <button class="amber">amber</button
-            ><button class="not_amber">not amber</button>
+            <button class="amber">amber</button>
+            <button class="not_amber">not amber</button>
+            <button class="start">start</button>    
         </div>
     </body>
     <script
@@ -81,6 +83,7 @@
         const not_amber = document.querySelector(".not_amber");
         const count_label = document.querySelector(".count");
         const fails_label = document.querySelector(".fails");
+        const start = document.querySelector(".start");
 
         let fails = 0;
         let hue = 0;
@@ -95,6 +98,8 @@
         }
 
         newColor();
+
+        document.body.style.backgroundColor = `hsl(45, 100%, 50%)`
 
         amber.addEventListener("click", () => {
             if (hue > 40 && hue < 50) {
