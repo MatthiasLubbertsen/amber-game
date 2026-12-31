@@ -151,12 +151,12 @@
           flashTimer = setTimeout(() => {
             count_label.parentElement.style.color = "";
             fails_label.parentElement.style.color = "";
-          }, 500);
+          }, 800);
         };
 
         function newColor(notAmber = false) {
           do {
-            if (Math.random() < 0.5) {
+            if (Math.random() < 0.35) {
                 hue = 45;
             } else {
                 hue = 25 + Math.floor(Math.random() * 40);
