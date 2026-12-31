@@ -8,12 +8,11 @@
             @import url("https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap");
 
             :root {
-                --background: black;
                 --text: grey;
             }
             body {
                 font-family: "Lexend", sans-serif;
-                background-color: var(--background);
+                background-color: black;
                 color: var(--text);
             }
 
@@ -52,9 +51,17 @@
                 background-color: red;
             }
 
+            .buttons .start {
+                color: black;
+            }
+
             .buttons button:active {
                 filter: brightness(0.6);
                 transition: none;
+            }
+
+            ::selection {
+                background-color: rgba(128, 128, 128, 60%);
             }
         </style>
     </head>
@@ -67,15 +74,19 @@
         <div class="buttons">
             <button class="amber">amber</button>
             <button class="not_amber">not amber</button>
-            <button class="start">start</button>    
+            <button class="start">start</button>
         </div>
     </body>
     <script
-      type="module"
-      src="https://liwan.matthiaz.dev/script.js"
-      data-entity="a063d73d"
+        type="module"
+        src="https://liwan.matthiaz.dev/script.js"
+        data-entity="a063d73d"
     ></script>
-    <script defer src="https://umami.matthiaz.dev/script.js" data-website-id="f262cea7-4c29-4ebb-9165-3dee6234d9a8"></script>
+    <script
+        defer
+        src="https://umami.matthiaz.dev/script.js"
+        data-website-id="f262cea7-4c29-4ebb-9165-3dee6234d9a8"
+    ></script>
     <script>
         document.body.style.backgroundColor = "hsl(45, 100%, 50%)";
         let score = 0;
@@ -99,7 +110,7 @@
 
         newColor();
 
-        document.body.style.backgroundColor = `hsl(45, 100%, 50%)`
+        document.body.style.backgroundColor = `hsl(45, 100%, 50%)`;
 
         amber.addEventListener("click", () => {
             if (hue > 40 && hue < 50) {
@@ -118,19 +129,19 @@
         });
 
         not_amber.addEventListener("click", () => {
-          if (hue <= 40 || hue >= 50) {
-            score++;
-            count_label.textContent = score;
-        } else if (fails < 2) {
-            score--;
-            count_label.textContent = score;
-            fails++;
-            fails_label.textContent = fails;
-        } else {
-            alert("game over...");
-            window.location.reload();
-        }
-        newColor();
+            if (hue <= 40 || hue >= 50) {
+                score++;
+                count_label.textContent = score;
+            } else if (fails < 2) {
+                score--;
+                count_label.textContent = score;
+                fails++;
+                fails_label.textContent = fails;
+            } else {
+                alert("game over...");
+                window.location.reload();
+            }
+            newColor();
         });
     </script>
 </html>
